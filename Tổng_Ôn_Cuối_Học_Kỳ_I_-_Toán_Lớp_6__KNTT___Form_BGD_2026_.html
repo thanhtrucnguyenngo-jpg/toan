@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="pink">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tổng Ôn Cuối Học Kỳ I — Toán Lớp 6 (Kết Nối Tri Thức & Form BGD 2026)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- html2canvas for HD PNG Report Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --bg-main: #fff5f8;
+            --bg-card: #ffffff;
+            --bg-soft: #ffe4ee;
+            --bg-accent-light: #fdf2f8;
+            --primary: #db2777;
+            --primary-hover: #be185d;
+            --primary-border: #fbcfe8;
+            --secondary: #9333ea;
+            --text-title: #831843;
+        }
+        [data-theme="mint"] {
+            --bg-main: #f0fdf9;
+            --bg-card: #ffffff;
+            --bg-soft: #ccfbf1;
+            --bg-accent-light: #ecfdf5;
+            --primary: #0d9488;
+            --primary-hover: #0f766e;
+            --primary-border: #99f6e4;
+            --secondary: #0284c7;
+            --text-title: #115e59;
+        }
+        [data-theme="lavender"] {
+            --bg-main: #f5f3ff;
+            --bg-card: #ffffff;
+            --bg-soft: #ede9fe;
+            --bg-accent-light: #f5f3ff;
+            --primary: #7c3aed;
+            --primary-hover: #6d28d9;
+            --primary-border: #ddd6fe;
+            --secondary: #db2777;
+            --text-title: #4c1d95;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: #1e293b;
+            transition: background-color 0.3s ease;
+        }
+        .theme-primary-bg { background-color: var(--primary); }
+        .theme-primary-bg:hover { background-color: var(--primary-hover); }
+        .theme-primary-text { color: var(--primary); }
+        .theme-title-text { color: var(--text-title); }
+        .theme-soft-bg { background-color: var(--bg-soft); }
+        .theme-light-bg { background-color: var(--bg-accent-light); }
+        .theme-border { border-color: var(--primary-border); }
+
+        .math-content { line-height: 1.65; }
+
+        /* Fullscreen Slide Mode */
+        #slide-stage:fullscreen {
+            background-color: var(--bg-main);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+        }
+        #slide-stage:fullscreen .slide-card-body {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            font-size: 1.125rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.03); }
+        ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.18); border-radius: 99px; }
+
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: popIn 0.25s ease-out; }
+
+        /* Report Card Styling for Crisp PNG Export */
+        #report-card-capture {
+            background: linear-gradient(180deg, var(--bg-accent-light) 0%, #ffffff 22%, #ffffff 100%);
+            border: 2.5px solid var(--primary-border);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Header & Theme Switcher -->
+    <header class="bg-white/95 backdrop-blur-md border-b theme-border sticky top-0 z-30 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo & Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl theme-primary-bg text-white flex items-center justify-center shadow-md shrink-0">
+                    <i data-lucide="sigma" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-lg font-extrabold theme-title-text leading-tight">Tổng Ôn Cuối Kì I • Toán 6</h1>
+                        <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[11px] font-bold theme-soft-bg theme-primary-text">KNTT 2026</span>
+                    </div>
+                    <p class="text-xs text-slate-500">Slide Trình Chiếu • Mini-Game • 4 Kỹ Năng Trọng Tâm • Đề Chuẩn BGD</p>
+                </div>
+            </div>
+
+            <!-- Theme Switcher & Stars Counter -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Star Points Badge -->
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-xs sm:text-sm shadow-2xs" title="Tổng số sao tích lũy từ các Mini-Game">
+                    <span>⭐</span>
+                    <span id="total-stars-badge">0</span>
+                    <span class="hidden md:inline font-medium text-amber-700">Sao</span>
+                </div>
+
+                <!-- 3 Pastel Themes -->
+                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                    <button onclick="setTheme('pink')" id="theme-btn-pink" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-white shadow-xs text-pink-700" title="Hồng Phấn Cute">
+                        🌸 <span class="hidden sm:inline">Hồng Phấn</span>
+                    </button>
+                    <button onclick="setTheme('mint')" id="theme-btn-mint" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-teal-700" title="Xanh Mint Dịu Mát">
+                        🌿 <span class="hidden sm:inline">Xanh Mint</span>
+                    </button>
+                    <button onclick="setTheme('lavender')" id="theme-btn-lavender" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-purple-700" title="Tím Pastel">
+                        🦄 <span class="hidden sm:inline">Tím Pastel</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 Main Navigation Tabs -->
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2.5 pt-1 overflow-x-auto">
+            <div class="flex items-center gap-2 min-w-max">
+                <button onclick="switchMainTab('slides')" id="nav-tab-slides" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 theme-primary-bg text-white shadow-sm">
+                    <i data-lucide="presentation" class="w-4 h-4"></i>
+                    <span>1. Slide Lý Thuyết & Mini-Game</span>
+                </button>
+                <button onclick="switchMainTab('skills')" id="nav-tab-skills" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>2. Luyện 4 Kỹ Năng Trọng Tâm</span>
+                </button>
+                <button onclick="switchMainTab('quiz40')" id="nav-tab-quiz40" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">
+                    <i data-lucide="list-checks" class="w-4 h-4"></i>
+                    <span>3. Kho 40 Câu Trắc Nghiệm</span>
+                </button>
+                <button onclick="switchMainTab('mockexam')" id="nav-tab-mockexam" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">
+                    <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                    <span>4. Đề Thi Thử Chuẩn BGD 2026</span>
+                </button>
+                <button onclick="switchMainTab('report')" id="nav-tab-report" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">
+                    <i data-lucide="image-down" class="w-4 h-4"></i>
+                    <span>5. Phiếu Báo Cáo Phụ Huynh (Lưu Ảnh)</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- =====================================================================
+             TAB 1: SLIDE BÀI GIẢNG TRÌNH CHIẾU & MINI-GAME CUỐI CHƯƠNG
+             ===================================================================== -->
+        <section id="view-slides" class="space-y-6">
+            <div class="flex flex-col lg:flex-row gap-6 items-start">
+                <!-- Left Sidebar: Slide Table of Contents -->
+                <aside class="w-full lg:w-72 bg-white rounded-2xl border theme-border p-4 shadow-xs shrink-0">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                        <h2 class="font-bold text-sm theme-title-text flex items-center gap-1.5">
+                            <i data-lucide="layers" class="w-4 h-4 theme-primary-text"></i>
+                            <span>Mục lục 10 Slide HK1</span>
+                        </h2>
+                        <span id="slide-counter-badge" class="text-xs font-bold px-2 py-0.5 rounded-full theme-soft-bg theme-primary-text">1 / 10</span>
+                    </div>
+                    <div id="slide-toc-list" class="space-y-1.5 max-h-[60vh] overflow-y-auto pr-1"></div>
+                </aside>
+
+                <!-- Right Stage: Interactive Slide Presentation -->
+                <div class="flex-1 w-full">
+                    <div id="slide-stage" class="bg-white rounded-3xl border-2 theme-border shadow-md overflow-hidden flex flex-col">
+                        <!-- Slide Top Toolbar -->
+                        <div class="px-5 py-3.5 theme-light-bg border-b theme-border flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span id="slide-chapter-tag" class="px-3 py-1 rounded-full text-xs font-bold theme-primary-bg text-white">Chương I</span>
+                                <span class="text-xs text-slate-500 hidden sm:inline">Dùng phím mũi tên ◀ ▶ để chuyển slide</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="toggleFullscreenSlide()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs flex items-center gap-1.5 shadow-2xs transition">
+                                    <i data-lucide="maximize-2" class="w-3.5 h-3.5 theme-primary-text"></i>
+                                    <span>Toàn màn hình</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full h-1.5 bg-slate-100">
+                            <div id="slide-progress-bar" class="h-full theme-primary-bg transition-all duration-300" style="width: 10%;"></div>
+                        </div>
+
+                        <!-- Slide Body -->
+                        <div id="slide-content-area" class="p-6 sm:p-8 flex-1 slide-card-body math-content min-h-[420px]">
+                            <!-- Rendered dynamically -->
+                        </div>
+
+                        <!-- Slide Bottom Controls & Mini-Game Trigger -->
+                        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <button onclick="prevSlide()" id="btn-prev-slide" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition disabled:opacity-40">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                    <span>Slide trước</span>
+                                </button>
+                                <button onclick="nextSlide()" id="btn-next-slide" class="px-4 py-2 rounded-xl theme-primary-bg text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-xs transition disabled:opacity-40">
+                                    <span>Slide tiếp</span>
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Mini-Game Button for Current Chapter -->
+                            <button onclick="openChapterMiniGame()" id="btn-open-minigame" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition animate-bounce">
+                                <span>🎮 Mini-Game Remind Chương Này</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: LUYỆN 4 KỸ NĂNG TRỌNG TÂM HK1
+             ===================================================================== -->
+        <section id="view-skills" class="hidden space-y-6">
+            <!-- Skill Selector Pills -->
+            <div class="bg-white rounded-2xl border theme-border p-4 shadow-xs">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Chọn chuyên đề kỹ năng trọng tâm để luyện tập:</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="skill-selector-grid">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Selected Skill Content (3-Step Strategy + 6-7 Interactive Exercises) -->
+            <div id="skill-workspace" class="space-y-6"></div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: KHO 40 CÂU HỎI TRẮC NGHIỆM TỔNG HỢP
+             ===================================================================== -->
+        <section id="view-quiz40" class="hidden space-y-6">
+            <!-- Controls Bar -->
+            <div class="bg-white rounded-2xl border theme-border p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-slate-500 uppercase mr-1">Chuyên đề:</span>
+                    <select id="quiz40-filter" onchange="filterQuiz40()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-50 focus:outline-none">
+                        <option value="all">Tất cả 5 chương (40 câu)</option>
+                        <option value="C1">Chương I: Tập hợp, Lũy thừa & Thứ tự phép tính (8 câu)</option>
+                        <option value="C2">Chương II: Chia hết, Số nguyên tố, ƯCLN – BCNN (8 câu)</option>
+                        <option value="C3">Chương III: Số nguyên & Quy tắc dấu ngoặc (10 câu)</option>
+                        <option value="C4">Chương IV: Hình phẳng & Chu vi, Diện tích tứ giác (8 câu)</option>
+                        <option value="C5">Chương V: Tính đối xứng trong tự nhiên (6 câu)</option>
+                    </select>
+                    <button onclick="shuffleQuiz40()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                        <i data-lucide="shuffle" class="w-4 h-4 theme-primary-text"></i>
+                        <span>Xáo trộn câu & đáp án</span>
+                    </button>
+                    <button onclick="retryWrongQuiz40()" id="btn-retry-wrong" class="hidden px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Làm lại các câu sai (<span id="wrong-count-span">0</span>)</span>
+                    </button>
+                </div>
+
+                <!-- Live Score Pill -->
+                <div class="flex items-center gap-3 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm">
+                    <span class="text-emerald-600 font-bold">✓ Đúng: <span id="q40-correct-count">0</span></span>
+                    <span class="text-slate-300">|</span>
+                    <span class="text-rose-600 font-bold">✗ Sai: <span id="q40-wrong-count">0</span></span>
+                    <span class="text-slate-300">|</span>
+                    <button onclick="resetQuiz40All()" class="text-slate-500 hover:text-slate-800 underline font-medium">Làm mới</button>
+                </div>
+            </div>
+
+            <!-- 40 Questions List -->
+            <div id="quiz40-list" class="space-y-4"></div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: ĐỀ THI THỬ TỔNG HỢP CUỐI HK1 CHUẨN FORM BGD 2026 (CV 7991)
+             ===================================================================== -->
+        <section id="view-mockexam" class="hidden space-y-6">
+            <!-- Exam Header & Timer Bar -->
+            <div class="bg-white rounded-2xl border-2 theme-border p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold theme-soft-bg theme-primary-text">Chuẩn Công văn 7991/BGDĐT-GDTrH • Năm 2026</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold theme-title-text mt-1">ĐỀ THI THỬ CUỐI HỌC KÌ I — MÔN TOÁN LỚP 6</h2>
+                    <p class="text-xs sm:text-sm text-slate-600">Thời gian: <strong>90 phút</strong> • Thang điểm: <strong>10,0 điểm</strong> (12 TN + 2 Đúng/Sai + 4 Trả lời ngắn + 4 Tự luận)</p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div id="exam-timer-box" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 border border-slate-300 font-mono font-extrabold text-base sm:text-lg text-slate-800">
+                        <i data-lucide="timer" class="w-5 h-5 theme-primary-text"></i>
+                        <span id="exam-timer-text">90:00</span>
+                    </div>
+                    <button onclick="startOrResetMockExam()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition" title="Làm lại đề">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Làm lại</span>
+                    </button>
+                    <button id="btn-submit-mockexam" onclick="confirmSubmitMockExam()" class="px-5 py-2.5 rounded-xl theme-primary-bg text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Nộp bài</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Scorecard (Hidden until submitted) -->
+            <div id="mockexam-result-card" class="hidden bg-white rounded-2xl border-2 border-emerald-400 shadow-lg overflow-hidden animate-pop">
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-6 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <div class="text-xs uppercase font-bold tracking-wider text-emerald-100">Kết quả bài thi thử Cuối Kì I</div>
+                        <h3 class="text-2xl font-extrabold mt-0.5">Tổng điểm: <span id="mock-total-score" class="text-amber-300 text-3xl">0,00</span> / 10,00 điểm</h3>
+                        <p id="mock-time-summary" class="text-xs sm:text-sm text-emerald-100 mt-1">Thời gian hoàn thành: -- phút</p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                        <div class="bg-white/15 px-3 py-2 rounded-xl">
+                            <div class="text-[11px] text-emerald-100">Phần I (3,0đ)</div>
+                            <div id="mock-s1" class="font-extrabold text-base">0,00</div>
+                        </div>
+                        <div class="bg-white/15 px-3 py-2 rounded-xl">
+                            <div class="text-[11px] text-emerald-100">Phần II (2,0đ)</div>
+                            <div id="mock-s2" class="font-extrabold text-base">0,00</div>
+                        </div>
+                        <div class="bg-white/15 px-3 py-2 rounded-xl">
+                            <div class="text-[11px] text-emerald-100">Phần III (2,0đ)</div>
+                            <div id="mock-s3" class="font-extrabold text-base">0,00</div>
+                        </div>
+                        <div class="bg-amber-400/25 border border-amber-300/40 px-3 py-2 rounded-xl">
+                            <div class="text-[11px] text-amber-100">Phần IV (3,0đ)</div>
+                            <div id="mock-s4" class="font-extrabold text-base text-amber-200">0,00</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-6 py-3 bg-emerald-50 text-xs sm:text-sm text-emerald-900 font-medium">
+                    💡 Kéo xuống dưới để xem <strong>Lời giải chi tiết</strong> từng câu và tích chọn <strong>Biểu điểm tự chấm Phần IV</strong> để hệ thống cộng nốt điểm tự luận nhé!
+                </div>
+            </div>
+
+            <!-- Mock Exam Questions Container -->
+            <div id="mockexam-body" class="space-y-8"></div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 5: PHIẾU BÁO CÁO PHỤ HUYNH (LƯU ẢNH ZALO HD)
+             ===================================================================== -->
+        <section id="view-report" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Column (5 cols): Compact Form Controls & Auto-Sync -->
+                <div class="lg:col-span-5 bg-white rounded-3xl border-2 theme-border p-5 sm:p-6 shadow-sm space-y-5">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h2 class="text-base sm:text-lg font-extrabold theme-title-text flex items-center gap-2">
+                            <i data-lucide="sliders-horizontal" class="w-5 h-5 theme-primary-text"></i>
+                            <span>Ghi Nhận Buổi Học (Gọn Nhẹ)</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Chỉ gồm Nội dung bài, Điểm làm được & Phần đã ôn luyện</p>
+                    </div>
+
+                    <!-- Auto Sync Button -->
+                    <button onclick="syncSessionResultsToReport()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        <span>⚡ Tự động lấy kết quả từ bài làm trên Web</span>
+                    </button>
+
+                    <!-- Compact Header Info -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <label class="font-bold text-slate-600 block mb-1">Học sinh & Lớp</label>
+                            <input type="text" id="rep-student" oninput="updateReportPreview()" value="Nguyễn Lê Bảo Nam - Lớp 6S1E" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-600 block mb-1">Ngày & Giờ học</label>
+                            <input type="text" id="rep-datetime" oninput="updateReportPreview()" value="01/12/2026 • 18h30 – 20h00" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Mục 1: Nội dung bài học -->
+                    <div class="space-y-1.5 text-xs">
+                        <label class="font-bold theme-title-text block">📚 1. Nội dung bài học:</label>
+                        <div class="flex flex-wrap gap-1.5 mb-1">
+                            <button type="button" onclick="setReportField('rep-topic', 'Tổng ôn Toán HK1: Số tự nhiên, Số nguyên & Hình học trực quan')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">Tổng ôn toàn diện HK1</button>
+                            <button type="button" onclick="setReportField('rep-topic', 'Ôn tập Số nguyên, Quy tắc dấu ngoặc & Tìm x')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">Chuyên đề Số nguyên</button>
+                            <button type="button" onclick="setReportField('rep-topic', 'Luyện đề thi thử Cuối HK1 chuẩn Form BGD 2026 (CV 7991)')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">Giải đề chuẩn BGD 2026</button>
+                        </div>
+                        <textarea id="rep-topic" rows="2" oninput="updateReportPreview()" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-800 focus:outline-none">Tổng ôn Toán HK1: Số tự nhiên, Số nguyên & Hình học trực quan</textarea>
+                    </div>
+
+                    <!-- Mục 2: Điểm làm được -->
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex items-center justify-between">
+                            <label class="font-bold text-amber-800 block">🎯 2. Điểm làm được (Tự động hoặc sửa tay):</label>
+                            <span id="rep-sync-status" class="text-[11px] font-bold text-emerald-600"></span>
+                        </div>
+                        <textarea id="rep-scores" rows="4" oninput="updateReportPreview()" class="w-full p-2.5 rounded-xl border border-amber-300 bg-amber-50/30 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none">• Đề thi thử BGD 2026: Chưa nộp bài
+• Kho 40 câu trắc nghiệm: Chưa làm
+• Luyện 4 kỹ năng trọng tâm: 0/24 bài đúng
+• Mini-Game củng cố: 0/15 sao ⭐</textarea>
+                    </div>
+
+                    <!-- Mục 3: Những gì đã ôn luyện -->
+                    <div class="space-y-1.5 text-xs">
+                        <label class="font-bold text-emerald-800 block">✅ 3. Những gì đã ôn luyện:</label>
+                        <div class="flex flex-wrap gap-1.5 mb-1">
+                            <button type="button" onclick="appendReportChip('rep-practiced', 'Ôn Slide lý thuyết trọng tâm 5 chương HK1')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-medium">+ Slide 5 chương</button>
+                            <button type="button" onclick="appendReportChip('rep-practiced', 'Rèn kỹ năng tính hợp lý, dấu ngoặc, tìm x & toán lời văn')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-medium">+ 4 Kỹ năng trọng tâm</button>
+                            <button type="button" onclick="appendReportChip('rep-practiced', 'Luyện phản xạ kho 40 câu trắc nghiệm tổng hợp')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-medium">+ Kho 40 câu TN</button>
+                            <button type="button" onclick="appendReportChip('rep-practiced', 'Giải đề thi thử 90 phút chuẩn cấu trúc Bộ GD&ĐT 2026')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-medium">+ Đề thi thử BGD</button>
+                        </div>
+                        <textarea id="rep-practiced" rows="4" oninput="updateReportPreview()" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-800 focus:outline-none">• Hệ thống lý thuyết trọng tâm Học kì I (Số tự nhiên, Số nguyên, Hình học trực quan)
+• Rèn kỹ năng tính hợp lý, quy tắc dấu ngoặc và tìm x số nguyên</textarea>
+                    </div>
+                </div>
+
+                <!-- Right Column (7 cols): HD Vertical Report Preview & Export Buttons -->
+                <div class="lg:col-span-7 space-y-4">
+                    <!-- Action Buttons Toolbar -->
+                    <div class="bg-white rounded-2xl border theme-border p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+                        <div class="text-xs sm:text-sm font-bold theme-title-text flex items-center gap-2">
+                            <span>📱 Xem trước Thẻ Ảnh Lưu Trữ (Khung dọc sắc nét)</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="copyZaloReportText()" id="btn-copy-zalo" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-xs flex items-center gap-1.5 transition">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                <span>📋 Copy Nội Dung Gọn</span>
+                            </button>
+                            <button onclick="downloadReportPNG()" id="btn-download-png" class="px-4 py-2.5 rounded-xl theme-primary-bg text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>📥 Tải Ảnh Báo Cáo (PNG HD)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Toast Notification -->
+                    <div id="report-toast" class="hidden p-3 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold text-center shadow-md animate-pop"></div>
+
+                    <!-- Visual HD Capture Card -->
+                    <div class="flex justify-center bg-slate-200/60 p-3 sm:p-6 rounded-3xl border border-slate-300/80 overflow-x-auto">
+                        <div id="report-card-capture" class="w-full max-w-[540px] rounded-3xl shadow-xl p-6 sm:p-7 text-slate-800 relative overflow-hidden">
+                            <!-- Decorative Corner Circles -->
+                            <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full theme-soft-bg opacity-60 pointer-events-none"></div>
+                            <div class="absolute -bottom-10 -left-10 w-28 h-28 rounded-full theme-soft-bg opacity-50 pointer-events-none"></div>
+
+                            <!-- Card Header -->
+                            <div class="relative border-b-2 theme-border pb-4 mb-4 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="text-[11px] font-extrabold tracking-wider uppercase theme-primary-text">TỔNG KẾT BUỔI HỌC • TOÁN 6</div>
+                                    <h3 class="text-lg sm:text-xl font-extrabold theme-title-text mt-0.5 leading-snug">PHIẾU GHI NHẬN ÔN TẬP HK1</h3>
+                                    <div id="prev-datetime" class="text-xs font-semibold text-slate-500 mt-1">📅 01/12/2026 • 18h30 – 20h00</div>
+                                </div>
+                                <div class="px-3 py-1.5 rounded-2xl theme-primary-bg text-white text-right shrink-0 shadow-xs">
+                                    <div class="text-[10px] uppercase font-semibold opacity-90">Môn học</div>
+                                    <div class="text-xs font-extrabold">Toán 6 (KNTT)</div>
+                                </div>
+                            </div>
+
+                            <!-- Compact Student Info -->
+                            <div class="relative flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl theme-light-bg border theme-border text-xs mb-4">
+                                <div>
+                                    <span class="text-slate-500">Học sinh: </span>
+                                    <strong id="prev-student" class="text-slate-900 font-bold text-xs sm:text-sm">Nguyễn Lê Bảo Nam - Lớp 6S1E</strong>
+                                </div>
+                                <div>
+                                    <span class="text-slate-500">Môn: </span>
+                                    <strong class="theme-primary-text font-bold">Toán 6</strong>
+                                </div>
+                            </div>
+
+                            <!-- 3 Core Sections Only (No lengthy comments) -->
+                            <div class="relative space-y-3.5 text-xs sm:text-[13px] leading-relaxed">
+                                <!-- Mục 1: Nội dung bài học -->
+                                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90">
+                                    <div class="font-extrabold theme-title-text mb-1 text-sm">📚 1. Nội dung bài học:</div>
+                                    <p id="prev-topic" class="text-slate-800 font-medium whitespace-pre-line">Tổng ôn Toán HK1: Số tự nhiên, Số nguyên & Hình học trực quan</p>
+                                </div>
+
+                                <!-- Mục 2: Điểm làm được -->
+                                <div class="p-3.5 rounded-2xl bg-amber-50/75 border border-amber-200">
+                                    <div class="font-extrabold text-amber-900 mb-1 text-sm">🎯 2. Điểm làm được:</div>
+                                    <p id="prev-scores" class="text-slate-800 font-semibold whitespace-pre-line">• Đề thi thử BGD 2026: Chưa nộp bài
+• Kho 40 câu trắc nghiệm: Chưa làm
+• Luyện 4 kỹ năng trọng tâm: 0/24 bài đúng
+• Mini-Game củng cố: 0/15 sao ⭐</p>
+                                </div>
+
+                                <!-- Mục 3: Những gì đã ôn luyện -->
+                                <div class="p-3.5 rounded-2xl bg-emerald-50/65 border border-emerald-200">
+                                    <div class="font-extrabold text-emerald-900 mb-1 text-sm">✅ 3. Những gì đã ôn luyện:</div>
+                                    <p id="prev-practiced" class="text-slate-800 whitespace-pre-line">• Hệ thống lý thuyết trọng tâm Học kì I (Số tự nhiên, Số nguyên, Hình học trực quan)
+• Rèn kỹ năng tính hợp lý, quy tắc dấu ngoặc và tìm x số nguyên</p>
+                                </div>
+                            </div>
+
+                            <!-- Card Footer -->
+                            <div class="relative mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+                                <span>📌 Lưu trữ kết quả buổi ôn tập Toán 6</span>
+                                <span class="font-bold theme-primary-text">KNTT • Form BGD 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================================
+         MINI-GAME MODAL (INTERACTIVE CHAPTER GAMES)
+         ========================================================================= -->
+    <div id="minigame-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 theme-border overflow-hidden animate-pop">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 theme-light-bg border-b theme-border flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">🎮</span>
+                    <div>
+                        <h3 id="mg-title" class="font-extrabold text-base sm:text-lg theme-title-text">Mini-Game Remind Kiến Thức</h3>
+                        <p id="mg-subtitle" class="text-xs text-slate-500">Hoàn thành thử thách để nhận tối đa 3 sao ⭐</p>
+                    </div>
+                </div>
+                <button onclick="closeMiniGame()" class="p-2 rounded-xl hover:bg-white text-slate-600 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Game Body -->
+            <div id="mg-body" class="p-6 overflow-y-auto flex-1 space-y-4 math-content">
+                <!-- Rendered dynamically per game type -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+                <div id="mg-status-text" class="text-xs sm:text-sm font-bold theme-primary-text"></div>
+                <div class="flex items-center gap-2">
+                    <button onclick="restartCurrentMiniGame()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition">Chơi lại</button>
+                    <button onclick="closeMiniGame()" class="px-5 py-2 rounded-xl theme-primary-bg text-white font-semibold text-xs sm:text-sm shadow-xs transition">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal (No alert/confirm used) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 animate-pop">
+            <h3 id="cm-title" class="text-lg font-bold text-slate-900">Xác nhận</h3>
+            <p id="cm-msg" class="text-sm text-slate-600 mt-2 leading-relaxed">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+            <div class="mt-6 flex justify-end gap-2.5">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50">Hủy</button>
+                <button id="cm-ok-btn" class="px-5 py-2 rounded-xl theme-primary-bg text-white font-semibold text-sm shadow-xs">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         JAVASCRIPT DATA & INTERACTIVE ENGINE
+         ========================================================================= -->
+    <script>
+        // -------------------------------------------------------------------------
+        // 10B. TAB 5: PHIẾU BÁO CÁO PHỤ HUYNH & XUẤT ẢNH PNG HD (GỌN 3 MỤC)
+        // -------------------------------------------------------------------------
+        function updateReportPreview() {
+            const dtVal = document.getElementById('rep-datetime').value;
+            document.getElementById('prev-datetime').textContent = dtVal ? `📅 ${dtVal}` : '';
+            document.getElementById('prev-student').textContent = document.getElementById('rep-student').value;
+            document.getElementById('prev-topic').textContent = document.getElementById('rep-topic').value;
+            document.getElementById('prev-scores').textContent = document.getElementById('rep-scores').value;
+            document.getElementById('prev-practiced').textContent = document.getElementById('rep-practiced').value;
+        }
+
+        function appendReportChip(fieldId, text) {
+            const el = document.getElementById(fieldId);
+            if (!el) return;
+            const current = el.value.trim();
+            const bulletText = text.startsWith('•') ? text : `• ${text}`;
+            if (!current) {
+                el.value = bulletText;
+            } else if (!current.includes(text)) {
+                el.value = current + "\n" + bulletText;
+            }
+            updateReportPreview();
+        }
+
+        function setReportField(fieldId, text) {
+            const el = document.getElementById(fieldId);
+            if (el) {
+                el.value = text;
+                updateReportPreview();
+            }
+        }
+
+        function syncSessionResultsToReport() {
+            const practicedList = [];
+
+            // 1. Tab 1: Mini-Games & Slides
+            const totalStars = Object.values(appState.starsEarnedByChapter).reduce((a, b) => a + b, 0);
+            const playedChapters = Object.entries(appState.starsEarnedByChapter)
+                .filter(([, s]) => s > 0)
+                .map(([ch]) => `Chương ${ch}`);
+            if (playedChapters.length > 0) {
+                practicedList.push(`• Ôn lý thuyết Slide & chơi Mini-Game: ${playedChapters.join(', ')}`);
+            } else if (appState.currentSlideIdx > 0) {
+                practicedList.push(`• Xem hệ thống lý thuyết trọng tâm đến Slide ${appState.currentSlideIdx + 1}/10`);
+            }
+
+            // 2. Tab 2: 4 Kỹ năng trọng tâm
+            let skillDone = 0;
+            let skillRight = 0;
+            const practicedSkillNames = [];
+            SKILLS_DATA.forEach(sk => {
+                let skCount = 0;
+                sk.exercises.forEach((ex, eIdx) => {
+                    const key = `${sk.id}_${eIdx}`;
+                    if (appState.skillChecked[key]) {
+                        skillDone++;
+                        skCount++;
+                        if (checkNumEqual(appState.skillInputs[key], ex.ans)) skillRight++;
+                    }
+                });
+                if (skCount > 0) {
+                    practicedSkillNames.push(`${sk.name.replace(/^Kỹ năng \d+:\s*/, '')} (${skCount} bài)`);
+                }
+            });
+            if (practicedSkillNames.length > 0) {
+                practicedList.push(`• Luyện kỹ năng: ${practicedSkillNames.join('; ')}`);
+            }
+
+            // 3. Tab 3: Kho 40 câu trắc nghiệm
+            let q40Done = 0;
+            let q40Right = 0;
+            QUIZ40_BASE.forEach(q => {
+                if (appState.quiz40Answers[q.id] !== undefined) {
+                    q40Done++;
+                    if (appState.quiz40Answers[q.id] === q.ans) q40Right++;
+                }
+            });
+            if (q40Done > 0) {
+                practicedList.push(`• Luyện trắc nghiệm tổng hợp: Đã làm ${q40Done}/40 câu`);
+            }
+
+            // 4. Tab 4: Đề thi thử BGD 2026
+            let mockLine = "• Đề thi thử BGD 2026: Chưa nộp bài";
+            if (appState.mockSubmitted) {
+                const scoreStr = document.getElementById('mock-total-score').textContent;
+                const s1 = document.getElementById('mock-s1').textContent;
+                const s2 = document.getElementById('mock-s2').textContent;
+                const s3 = document.getElementById('mock-s3').textContent;
+                const s4 = document.getElementById('mock-s4').textContent;
+                mockLine = `• Đề thi thử BGD 2026: ${scoreStr}/10 điểm (P1: ${s1}đ | P2: ${s2}đ | P3: ${s3}đ | P4: ${s4}đ)`;
+                practicedList.push("• Hoàn thành Đề thi thử Cuối HK1 chuẩn cấu trúc Bộ GD&ĐT 2026 (CV 7991)");
+            } else {
+                const p1Done = Object.keys(appState.mockAns.p1).length;
+                if (p1Done > 0) {
+                    mockLine = `• Đề thi thử BGD 2026: Đang làm dở (${p1Done}/12 câu Phần I)`;
+                }
+            }
+
+            const q40Line = q40Done > 0
+                ? `• Kho 40 câu trắc nghiệm: Đúng ${q40Right}/${q40Done} câu`
+                : "• Kho 40 câu trắc nghiệm: Chưa làm";
+
+            const skillLine = skillDone > 0
+                ? `• Luyện 4 kỹ năng trọng tâm: Đúng ${skillRight}/${skillDone} bài`
+                : "• Luyện 4 kỹ năng trọng tâm: Chưa làm";
+
+            const starLine = `• Mini-Game củng cố chương: ${totalStars}/15 sao ⭐`;
+
+            document.getElementById('rep-scores').value = [mockLine, q40Line, skillLine, starLine].join('\n');
+
+            if (practicedList.length > 0) {
+                document.getElementById('rep-practiced').value = practicedList.join('\n');
+            }
+
+            document.getElementById('rep-sync-status').textContent = "✓ Đã cập nhật!";
+            updateReportPreview();
+            showReportToast("⚡ Đã lấy tự động điểm số và danh sách bài đã ôn luyện trên Web!");
+        }
+
+        function showReportToast(msg) {
+            const toast = document.getElementById('report-toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        function copyZaloReportText() {
+            const student = document.getElementById('rep-student').value;
+            const dt = document.getElementById('rep-datetime').value;
+            const topic = document.getElementById('rep-topic').value;
+            const scores = document.getElementById('rep-scores').value;
+            const practiced = document.getElementById('rep-practiced').value;
+
+            const text = `📋 TỔNG KẾT BUỔI HỌC TOÁN 6 (${dt})
+👦 Học sinh: ${student}
+
+📚 1. Nội dung bài học:
+${topic}
+
+🎯 2. Điểm làm được:
+${scores}
+
+✅ 3. Những gì đã ôn luyện:
+${practiced}`;
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = text;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showReportToast("📋 Đã copy gọn 3 mục báo cáo! Bạn có thể dán ngay để lưu hoặc gửi.");
+            } catch (err) {
+                showReportToast("⚠️ Không thể tự động copy, vui lòng bôi đen nội dung trên phiếu.");
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        function downloadReportPNG() {
+            const captureEl = document.getElementById('report-card-capture');
+            const btn = document.getElementById('btn-download-png');
+            if (!captureEl || typeof html2canvas === 'undefined') {
+                showReportToast("⚠️ Đang tải thư viện xuất ảnh, vui lòng thử lại sau 1 giây!");
+                return;
+            }
+
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span>⏳ Đang xuất ảnh HD...</span>`;
+
+            html2canvas(captureEl, {
+                scale: 3,
+                useCORS: true,
+                backgroundColor: '#ffffff',
+                logging: false
+            }).then(canvas => {
+                const link = document.createElement('a');
+                const studentRaw = document.getElementById('rep-student').value || 'HocSinh';
+                const safeName = studentRaw.split('(')[0].trim().replace(/\s+/g, '_');
+                link.download = `Bao_Cao_Toan6_${safeName}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+                showReportToast("📥 Đã tải xuống ảnh Phiếu Báo Cáo PNG siêu nét! Bạn gửi thẳng qua Zalo cho phụ huynh nhé.");
+            }).catch(() => {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+                showReportToast("⚠️ Có lỗi khi tạo ảnh, bạn có thể chụp màn hình trực tiếp khung Phiếu Báo Cáo bên phải nhé!");
+            });
+        }
+
+        // -------------------------------------------------------------------------
+        // 11. UTILITIES & HELPERS
+        // -------------------------------------------------------------------------
+        function checkNumEqual(input, expected) {
+            if (input === undefined || input === null) return false;
+            const clean = String(input).trim().replace(/,/g, '.').replace(/\s+/g, '');
+            if (clean === '') return false;
+            const num = Number(clean);
+            return !isNaN(num) && Math.abs(num - expected) < 1e-6;
+        }
+
+        function showConfirmModal(title, msg, onOk) {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('cm-title').textContent = title;
+            document.getElementById('cm-msg').textContent = msg;
+            document.getElementById('cm-ok-btn').onclick = () => {
+                closeConfirmModal();
+                onOk();
+            };
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderMath() {
+            if (window.renderMathInElement) {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+    </script>
+</body>
+</html>
